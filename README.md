@@ -22,6 +22,17 @@ Software Engineer based in KSA 🇸🇦. I build production backends, web apps, 
 | all4all *(private)* | iOS prayer companion: Qibla compass, prayer times & alarms, Gemini AI assistant (voice + camera), tasbih. | Swift |
 | [bulk-data-processing-platform](https://github.com/gitsult4n/bulk-data-processing-platform) | Bulk data processing backend with a dedicated [web UI](https://github.com/gitsult4n/bulk-data-processing-ui). | C#, TypeScript |
 
+### Security Research
+
+Vulnerability validation and triage on my own systems and open-source projects, with coordinated disclosure.
+
+| Advisory | Severity | Project | Fix |
+|---|---|---|---|
+| [GHSA-xwc7-53w3-8x3r](https://github.com/gitsult4n/Node/security/advisories/GHSA-xwc7-53w3-8x3r) | Critical | [Node](https://github.com/gitsult4n/Node): account takeover | [PR #1](https://github.com/gitsult4n/Node/pull/1) |
+| [GHSA-9q93-97jq-v36c](https://github.com/gitsult4n/bulk-data-processing-platform/security/advisories/GHSA-9q93-97jq-v36c) | Moderate | [bulk-data-processing-platform](https://github.com/gitsult4n/bulk-data-processing-platform): CSV formula injection | [PR #1](https://github.com/gitsult4n/bulk-data-processing-platform/pull/1) |
+
+Tooling: [skyTool](https://github.com/gitsult4n/skyTool), my open-source scanner for checking my own apps.
+
 ### GitHub Stats
 
 <picture>
