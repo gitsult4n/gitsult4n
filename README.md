@@ -31,7 +31,7 @@ Vulnerability validation and triage on my own systems and open-source projects, 
 | [GHSA-xwc7-53w3-8x3r](https://github.com/gitsult4n/Node/security/advisories/GHSA-xwc7-53w3-8x3r) | Critical | [Node](https://github.com/gitsult4n/Node): account takeover | [PR #1](https://github.com/gitsult4n/Node/pull/1) |
 | [GHSA-9q93-97jq-v36c](https://github.com/gitsult4n/bulk-data-processing-platform/security/advisories/GHSA-9q93-97jq-v36c) | Moderate | [bulk-data-processing-platform](https://github.com/gitsult4n/bulk-data-processing-platform): CSV formula injection | [PR #1](https://github.com/gitsult4n/bulk-data-processing-platform/pull/1) |
 
-Tooling: [skyTool](https://github.com/gitsult4n/skyTool), my open-source scanner for checking my own apps.
+Tooling: [skyTool](https://github.com/gitsult4n/skyTool), my open-source security testing toolkit (web, API, network, mobile), used on my own apps.
 
 ### GitHub Stats
 
