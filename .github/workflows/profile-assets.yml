@@ -18,8 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      # GITHUB_TOKEN only sees public repos (230 commits, no PHP/Dart); PROFILE_STATS_TOKEN = classic PAT (repo, read:user) adds private work.
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
+      # GITHUB_TOKEN only sees public repos (230 commits, no PHP/Dart); PROFILE_STATS_TOKEN = fine-grained read-only PAT (Contents + Metadata read) adds private work.
+      - uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0, pinned: it receives PROFILE_STATS_TOKEN
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         with:
