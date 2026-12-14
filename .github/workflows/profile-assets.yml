@@ -13,20 +13,21 @@ permissions:
 jobs:
   # GitHub only counts commits and languages on a repo's default branch; propumps-platform keeps its code on
   # Backend / Final-App, so copy those branches into private repos whose default branch is the code.
-  # MIRROR_TOKEN = fine-grained PAT: Contents read on propumps-platform, Contents read+write on the two mirrors.
+  # Fine-grained tokens give one permission set to all their repos, so reading and writing use separate tokens:
+  # PROFILE_STATS_TOKEN (read-only) fetches propumps-platform, MIRROR_TOKEN (Contents read+write on the two mirrors only) pushes.
   mirror:
     runs-on: ubuntu-latest
     steps:
       - env:
-          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          READ_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          WRITE_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
-          [ -n "$TOKEN" ] || { echo "MIRROR_TOKEN not set, skipping"; exit 0; }
+          [ -n "$WRITE_TOKEN" ] || { echo "MIRROR_TOKEN not set, skipping"; exit 0; }
           set -e
           git init -q m && cd m
-          base="https://x-access-token:${TOKEN}@github.com/gitsult4n"
-          git fetch -q "${base}/propumps-platform.git" Backend:backend Final-App:app
-          git push -q --force "${base}/propumps-backend-mirror.git" backend:refs/heads/main
-          git push -q --force "${base}/propumps-app-mirror.git" app:refs/heads/main
+          git fetch -q "https://x-access-token:${READ_TOKEN}@github.com/gitsult4n/propumps-platform.git" Backend:backend Final-App:app
+          git push -q --force "https://x-access-token:${WRITE_TOKEN}@github.com/gitsult4n/propumps-backend-mirror.git" backend:refs/heads/main
+          git push -q --force "https://x-access-token:${WRITE_TOKEN}@github.com/gitsult4n/propumps-app-mirror.git" app:refs/heads/main
 
   summary-cards:
     needs: mirror
