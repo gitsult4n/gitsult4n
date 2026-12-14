@@ -11,7 +11,26 @@ permissions:
   contents: write
 
 jobs:
+  # GitHub only counts commits and languages on a repo's default branch; propumps-platform keeps its code on
+  # Backend / Final-App, so copy those branches into private repos whose default branch is the code.
+  # MIRROR_TOKEN = fine-grained PAT: Contents read on propumps-platform, Contents read+write on the two mirrors.
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "MIRROR_TOKEN not set, skipping"; exit 0; }
+          set -e
+          git init -q m && cd m
+          base="https://x-access-token:${TOKEN}@github.com/gitsult4n"
+          git fetch -q "${base}/propumps-platform.git" Backend:backend Final-App:app
+          git push -q --force "${base}/propumps-backend-mirror.git" backend:refs/heads/main
+          git push -q --force "${base}/propumps-app-mirror.git" app:refs/heads/main
+
   summary-cards:
+    needs: mirror
+    if: always()
     runs-on: ubuntu-latest
     concurrency: summary-cards
     steps:
@@ -26,6 +45,21 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           UTC_OFFSET: 3
           NAME: Sultan Alharbi
+          AUTO_PUSH: false
+      # "Contributed to" only counts public repos, so drop that row from every theme's stats card.
+      - run: |
+          python3 - <<'PY'
+          import glob, re
+          for f in glob.glob('profile-summary-card-output/*/3-stats.svg'):
+              s = open(f).read()
+              s = re.sub(r'<g class="gpsc-item" style="--gpsc-i: 4;">.*?</g></g>', '', s, flags=re.S)
+              s = re.sub(r'<text[^>]*--gpsc-i: 4;[^>]*>[^<]*</text>', '', s)
+              open(f, 'w').write(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-summary-card-output
+          git diff --cached --quiet || { git commit -q -m "Generate profile summary cards"; git push -q; }
 
   snake:
     runs-on: ubuntu-latest
